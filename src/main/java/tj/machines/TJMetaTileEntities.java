@@ -179,6 +179,7 @@ public class TJMetaTileEntities {
     public static MetaTileEntityFilingCabinet FILING_CABINET;
     public static MetaTileEntityArmorWorkbench ARMOR_WORKBENCH;
 
+    public static MetaTileEntityBlackHoleGenerator BLACK_HOLE;
     public static void init() {
 
         MEGA_COKE_OVEN = GregTechAPI.registerMetaTileEntity(4205, new MetaTileEntityMegaCokeOven(TJId("mega_coke_oven")));
@@ -421,6 +422,8 @@ public class TJMetaTileEntities {
         ENERGY_OUTPUT_HATCH_64_AMPS.add(GregTechAPI.registerMetaTileEntity(5049, new GAMetaTileEntityEnergyHatch(location("energy_hatch.output.max.64"), 14, 64, true)));
         ENERGY_INPUT_HATCH_128_AMPS.add(GregTechAPI.registerMetaTileEntity(5050, new GAMetaTileEntityEnergyHatch(location("energy_hatch.input.max.128"), 14, 128, false)));
         ENERGY_OUTPUT_HATCH_128_AMPS.add(GregTechAPI.registerMetaTileEntity(5051, new GAMetaTileEntityEnergyHatch(location("energy_hatch.output.max.128"), 14, 128, true)));
+
+        BLACK_HOLE = GregTechAPI.registerMetaTileEntity(1300, new MetaTileEntityBlackHoleGenerator(location("black.hole.generator")));
     }
 
     public static MetaTileEntity getHull(int tier) {
