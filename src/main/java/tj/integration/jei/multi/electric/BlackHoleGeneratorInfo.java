@@ -71,11 +71,11 @@ public class BlackHoleGeneratorInfo extends TJMultiblockInfoPage {
                 .where('F', (TJMetaBlocks.FUSION_CASING.getState(BlockFusionCasings.FusionType.FUSION_CASING_UEV)))
                 .where('D', (TJMetaBlocks.FUSION_GLASS.getState(BlockFusionGlass.GlassType.FUSION_GLASS_UEV)))
                 .where('A', (TJMetaBlocks.SOLID_CASING.getState(BlockSolidCasings.SolidCasingType.NEUTRONIUM)))
-                .where('H', ChannelRegistry.ENERGY_OUTPUT_HATCH, GATileEntities.getEnergyHatch(9,true),EnumFacing.NORTH)
-                .where('I', ChannelRegistry.INPUT_HATCH,MetaTileEntities.FLUID_IMPORT_HATCH[9],EnumFacing.WEST)
-                .where('T', ChannelRegistry.OUTPUT_HATCH,MetaTileEntities.FLUID_EXPORT_HATCH[9],EnumFacing.NORTH)
-                .where('K', ChannelRegistry.INPUT_BUS,MetaTileEntities.ITEM_IMPORT_BUS[9],EnumFacing.WEST)
-                .where('J', ChannelRegistry.OUTPUT_BUS,MetaTileEntities.ITEM_EXPORT_BUS[9],EnumFacing.NORTH)
+                .where('H', GATileEntities.getEnergyHatch(14,true),EnumFacing.NORTH)
+                .where('I', MetaTileEntities.FLUID_IMPORT_HATCH[14],EnumFacing.WEST)
+                .where('T', MetaTileEntities.FLUID_EXPORT_HATCH[14],EnumFacing.NORTH)
+                .where('K', MetaTileEntities.ITEM_IMPORT_BUS[14],EnumFacing.WEST)
+                .where('J', MetaTileEntities.ITEM_EXPORT_BUS[14],EnumFacing.NORTH)
                 .build();
     }
 
