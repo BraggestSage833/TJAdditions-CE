@@ -319,7 +319,7 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
     public static class BlackHoleGeneratorWorkableHandler extends GAFuelRecipeLogic {
 
         private final int maxCycleLength = 200;
-        private int currentCycle = 0;
+        private int currentCycle = 1;
 
 
         private Supplier<IItemHandlerModifiable> importHandler;
@@ -352,27 +352,28 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
         @Override
         protected long startRecipe(FuelRecipe currentRecipe, int fuelAmountUsed, int recipeDuration) {
 
-            if (importHandler.get() != null && this.metaTileEntity != null && currentCycle <= 200) {
+            if (importHandler.get() != null && this.metaTileEntity != null && currentCycle < 200) {
                 int sizeInventory = importHandler.get().getSlots();
 
                 for (int i = 0; i < sizeInventory; i++) {
                     ItemStack slot = importHandler.get().getStackInSlot(i);
                     if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.LEPTONIC_CHARGE)) ) {
-                        importHandler.get().extractItem(i, currentCycle, false);
+                        importHandler.get().extractItem(i, Math.min(10, currentCycle), false);
                         if(currentCycle < 100) {
                             this.currentCycle += 1;
-                           // break;
+                           break;
                             }
                     }
-                     if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.INFINITY_CHARGE)) && currentCycle >= 100 ) {
-                        importHandler.get().extractItem(i, currentCycle, false);
+                     if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.INFINITY_CHARGE)) && currentCycle >= 100  &&  currentCycle > 200) {
+                        importHandler.get().extractItem(i, Math.min(5, currentCycle - 99), false);
                         this.currentCycle += 1;
-                       // break;
+                       break;
                     }
-                    else if (currentCycle > 200){
-                        this.currentCycle -= 1;
-                    }
+
                 }
+            }
+            if (currentCycle > maxCycleLength){
+                this.currentCycle = maxCycleLength;
             }
             return (currentRecipe.getMinVoltage()) * currentCycle;
         }
