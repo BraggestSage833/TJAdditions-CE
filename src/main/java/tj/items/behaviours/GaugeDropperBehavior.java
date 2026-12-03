@@ -1,6 +1,5 @@
 package tj.items.behaviours;
 
-import gregtech.api.GTValues;
 import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.gui.widgets.WidgetGroup;
@@ -21,6 +20,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
+import tj.TJ;
 import tj.mui.TJGuiTextures;
 import tj.mui.TJGuiUtils;
 import tj.mui.TJTextureArea;
@@ -37,7 +37,7 @@ import static tj.mui.TJGuiTextures.*;
 
 public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IItemCapabilityProvider {
 
-    private static final ResourceLocation OVERRIDE_KEY_LOCATION = new ResourceLocation(GTValues.MODID, "gauge_dropper_void");
+    private static final ResourceLocation OVERRIDE_KEY_LOCATION = new ResourceLocation(TJ.MODID, "gauge_dropper_void");
 
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
@@ -48,7 +48,8 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
 
     @Override
     public void onAddedToItem(MetaItem.MetaValueItem metaValueItem) {
-        metaValueItem.getMetaItem().addPropertyOverride(OVERRIDE_KEY_LOCATION, (stack, world, entity) -> this.isVoiding(stack) ? 1.0F : 0.0F);
+        metaValueItem.getMetaItem().addPropertyOverride(OVERRIDE_KEY_LOCATION, (stack, world, entity) ->
+                entity != null && this.isVoiding(stack) ? 1.0F : 0.0F);
     }
 
     @Override
@@ -57,7 +58,7 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
         final NBTTagCompound compound = playerStack.getOrCreateSubCompound("settings");
         return ModularUI.builder(GuiTextures.BORDERED_BACKGROUND, 176, 166)
                 .widget(new TJLabelWidget(7, -18, 162, 18, TJGuiTextures.MACHINE_LABEL_2)
-                        .setItemLabel(TJMetaItems.TOOLBOX.getStackForm()).setLocale("metaitem.gauge_dropper.name"))
+                        .setItemLabel(TJMetaItems.GAUGE_DROPPER.getStackForm()).setLocale("metaitem.gauge_dropper.name"))
                 .widget(new NewTextFieldWidget<>(27, 30, 119, 18, true, () -> String.valueOf(compound.getInteger("capacity")), (text, id) -> compound.setInteger("capacity", (int) Math.min(Integer.MAX_VALUE, Long.parseLong(text))))
                         .setValidator(str -> Pattern.compile("\\*?[0-9_]*\\*?").matcher(str).matches())
                         .setUpdateOnTyping(true)

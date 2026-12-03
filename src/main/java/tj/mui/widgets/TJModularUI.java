@@ -9,14 +9,20 @@ import gregtech.api.gui.widgets.WidgetGroup;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import tj.mui.TJGuiUtils;
+import tj.mui.widgets.impl.PanelWidgetGroup;
 import tj.mui.widgets.impl.TJImageWidget;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Queue;
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public final class TJModularUI {
 
     private final TJWidgetGroup<?> widgetGroup = new TJWidgetGroup<>();
+    private final Queue<PanelWidgetGroup> panelWidgetGroupQueue = new ArrayDeque<>();
     private final List<Runnable> closeListeners = new ArrayList<>();
     private final List<Runnable> openListeners = new ArrayList<>();
     private final EntityPlayer player;
@@ -44,7 +50,22 @@ public final class TJModularUI {
     }
 
     public TJModularUI widget(Widget widget) {
-        this.widgetGroup.addWidget(widget);
+        if (widget instanceof PanelWidgetGroup) {
+            this.panelWidgetGroupQueue.add((PanelWidgetGroup) widget);
+        } else this.widgetGroup.addWidget(widget);
+        return this;
+    }
+
+    public TJModularUI widget(Function<TJModularUI, Widget> widgetFunction) {
+        final Widget widget = widgetFunction.apply(this);
+        if (widget instanceof PanelWidgetGroup) {
+            this.panelWidgetGroupQueue.add((PanelWidgetGroup) widget);
+        } else this.widgetGroup.addWidget(widget);
+        return this;
+    }
+
+    public TJModularUI tabs(UnaryOperator<WidgetTabBuilder> tabBuilder) {
+        this.widgetGroup.addWidget(tabBuilder.apply(new WidgetTabBuilder()).build());
         return this;
     }
 
@@ -107,6 +128,8 @@ public final class TJModularUI {
         if (this.playerSlotGroup == null) {
             builder.bindPlayerInventory(this.player.inventory, inventoryStartY);
         } else builder.widget(this.playerSlotGroup);
+        while (!this.panelWidgetGroupQueue.isEmpty())
+            this.widgetGroup.addWidget(this.panelWidgetGroupQueue.poll());
         return builder.widget(this.widgetGroup)
                 .build(this.holder, this.player);
     }

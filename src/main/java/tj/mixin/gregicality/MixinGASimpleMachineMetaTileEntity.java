@@ -6,7 +6,6 @@ import gregtech.api.gui.GuiTextures;
 import gregtech.api.gui.ModularUI;
 import gregtech.api.gui.widgets.DischargerSlotWidget;
 import gregtech.api.gui.widgets.ProgressWidget;
-import gregtech.common.gui.widget.GhostCircuitWidget;
 import gregtech.api.metatileentity.SimpleMachineMetaTileEntity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
@@ -88,7 +87,6 @@ public abstract class MixinGASimpleMachineMetaTileEntity extends MixinGAWorkable
                             this.workable::isCheckOutputsFitBeforeStarting, this.workable::setCheckOutputsFitBeforeStarting)
                             .addHoverTooltip(false, "gregtech.multiblock.check_output_fit_before.disabled")
                             .addHoverTooltip(true, "gregtech.multiblock.check_output_fit_before.enabled"))
-                    .widget(new GhostCircuitWidget(this.ghostCircuitInventory, 151, 26 + offsetY))
                     .image(-28, 0, 26, 104, GuiTextures.BORDERED_BACKGROUND)
                     .image(-28, 138, 26, 26, GuiTextures.BORDERED_BACKGROUND)
                     .image(-28, 108, 26, 26, GuiTextures.BORDERED_BACKGROUND)
@@ -107,6 +105,8 @@ public abstract class MixinGASimpleMachineMetaTileEntity extends MixinGAWorkable
                             this.workable::setWorkingEnabled)
                             .addHoverTooltip(false, "machine.universal.toggle.run.mode.disabled")
                             .addHoverTooltip(true, "machine.universal.toggle.run.mode.enabled"))
+                    .widget(new AdvancedGhostCircuitWidget(this.ghostCircuitInventory, 151, 26 + offsetY)
+                            .addSelectorPanel(uiBuilder::widget))
                     .widget(displayWidget);
         }));
     }
