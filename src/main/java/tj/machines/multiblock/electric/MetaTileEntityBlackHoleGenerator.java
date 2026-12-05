@@ -357,14 +357,14 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
 
                 for (int i = 0; i < sizeInventory; i++) {
                     ItemStack slot = importHandler.get().getStackInSlot(i);
-                    if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.LEPTONIC_CHARGE)) ) {
+                    if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.LEPTONIC_CHARGE)) && (currentCycle <= 100)  ) {
                         importHandler.get().extractItem(i, Math.min(10, currentCycle), false);
-                        if(currentCycle < 100) {
+                        if(currentCycle <= 100) {
                             this.currentCycle += 1;
                            break;
                             }
                     }
-                     if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.INFINITY_CHARGE)) && currentCycle >= 100  &&  currentCycle > 200) {
+                     if (slot.isItemEqual(GAMetaBlocks.EXPLOSIVE.getItemVariant(GAExplosive.ExplosiveType.INFINITY_CHARGE)) && currentCycle >= 100  &&  currentCycle < 200) {
                         importHandler.get().extractItem(i, Math.min(5, currentCycle - 99), false);
                         this.currentCycle += 1;
                        break;
@@ -375,7 +375,7 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
             if (currentCycle > maxCycleLength){
                 this.currentCycle = maxCycleLength;
             }
-            return (currentRecipe.getMinVoltage()) * currentCycle;
+            return (currentRecipe.getMinVoltage()) * currentCycle * 4;
         }
 
         @Override
