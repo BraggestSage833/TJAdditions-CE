@@ -1,6 +1,8 @@
 package tj.integration.jei.multi.electric;
 
 
+import gregicadditions.item.GAMetaBlocks;
+import gregicadditions.item.metal.MetalCasing2;
 import gregicadditions.machines.GATileEntities;
 import gregtech.api.metatileentity.multiblock.MultiblockControllerBase;
 import gregtech.common.channels.ChannelRegistry;
@@ -66,16 +68,16 @@ public class BlackHoleGeneratorInfo extends TJMultiblockInfoPage {
                 .aisle("                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "             AAAAA              ", "             AAAAA              ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ", "                                ")
                 .where('G', TJMetaTileEntities.BLACK_HOLE, EnumFacing.WEST)
                 .where('U', GATileEntities.MAINTENANCE_HATCH[2], EnumFacing.EAST)
-                .where('C', (TJMetaBlocks.SOLID_CASING.getState(BlockSolidCasings.SolidCasingType.CHAOS_ALLOY)))
+                .where('C', GAMetaBlocks.METAL_CASING_2.getState(MetalCasing2.CasingType.ENRICHED_NAQUADAH_ALLOY))
                 .where('E', (TJMetaBlocks.FUSION_CASING.getState(BlockFusionCasings.FusionType.FUSION_CASING_UEV)))
                 .where('F', (TJMetaBlocks.FUSION_CASING.getState(BlockFusionCasings.FusionType.FUSION_CASING_UEV)))
                 .where('D', (TJMetaBlocks.FUSION_GLASS.getState(BlockFusionGlass.GlassType.FUSION_GLASS_UEV)))
                 .where('A', (TJMetaBlocks.SOLID_CASING.getState(BlockSolidCasings.SolidCasingType.NEUTRONIUM)))
-                .where('H', GATileEntities.getEnergyHatch(14,true),EnumFacing.NORTH)
-                .where('I', MetaTileEntities.FLUID_IMPORT_HATCH[14],EnumFacing.WEST)
-                .where('T', MetaTileEntities.FLUID_EXPORT_HATCH[14],EnumFacing.NORTH)
-                .where('K', MetaTileEntities.ITEM_IMPORT_BUS[14],EnumFacing.WEST)
-                .where('J', MetaTileEntities.ITEM_EXPORT_BUS[14],EnumFacing.NORTH)
+                .where('H', GATileEntities.getEnergyHatch(13,true),EnumFacing.NORTH)
+                .where('I', MetaTileEntities.FLUID_IMPORT_HATCH[13],EnumFacing.WEST)
+                .where('T', MetaTileEntities.FLUID_EXPORT_HATCH[13],EnumFacing.NORTH)
+                .where('K', MetaTileEntities.ITEM_IMPORT_BUS[13],EnumFacing.WEST)
+                .where('J', MetaTileEntities.ITEM_EXPORT_BUS[13],EnumFacing.NORTH)
                 .build();
     }
 

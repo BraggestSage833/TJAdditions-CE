@@ -72,7 +72,7 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
     private IItemHandlerModifiable inputInventory;
 
     public MetaTileEntityBlackHoleGenerator(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, GARecipeMaps.BLACK_HOLE_GENERATOR, GAValues.V[GAValues.MAX]);
+        super(metaTileEntityId, GARecipeMaps.BLACK_HOLE_GENERATOR, GAValues.V[GAValues.UXV]);
     }
 
     @Override
@@ -252,7 +252,7 @@ public class MetaTileEntityBlackHoleGenerator extends TJFueledMultiblockControll
     }
 
     protected IBlockState getCasingState() {
-        return  TJMetaBlocks.SOLID_CASING.getState(BlockSolidCasings.SolidCasingType.CHAOS_ALLOY);
+        return GAMetaBlocks.METAL_CASING_2.getState(MetalCasing2.CasingType.ENRICHED_NAQUADAH_ALLOY);
     }
     protected IBlockState getCasingState2() {
         return TJMetaBlocks.FUSION_CASING.getState(BlockFusionCasings.FusionType.FUSION_CASING_UEV);
