@@ -23,7 +23,7 @@ public class MetaTileEntityDragonReplicator extends TJRecipeMapMultiblockControl
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {MultiblockAbility.IMPORT_ITEMS, MultiblockAbility.IMPORT_FLUIDS, MultiblockAbility.EXPORT_ITEMS, MultiblockAbility.EXPORT_FLUIDS, MultiblockAbility.INPUT_ENERGY, GregicAdditionsCapabilities.MAINTENANCE_HATCH};
 
     public MetaTileEntityDragonReplicator(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.DRAGON_REPLICATOR_RECIPES);
+        super(metaTileEntityId, TJRecipeMaps.TJ_DRAGON_REPLICATOR_RECIPES);
     }
 
     public MetaTileEntity createMetaTileEntity(MetaTileEntityHolder holder) {

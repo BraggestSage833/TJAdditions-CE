@@ -28,7 +28,7 @@ public class MetaTileEntityLargePoweredSpawner extends TJRecipeMapMultiblockCont
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {IMPORT_ITEMS, IMPORT_FLUIDS, EXPORT_ITEMS, INPUT_ENERGY, MAINTENANCE_HATCH};
 
     public MetaTileEntityLargePoweredSpawner(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.LARGE_POWERED_SPAWNER_RECIPES);
+        super(metaTileEntityId, TJRecipeMaps.TJ_LARGE_POWERED_SPAWNER_RECIPES);
     }
 
     public MetaTileEntity createMetaTileEntity(MetaTileEntityHolder holder) {

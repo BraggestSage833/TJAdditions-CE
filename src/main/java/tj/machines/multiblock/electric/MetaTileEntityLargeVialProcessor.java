@@ -30,7 +30,7 @@ public class MetaTileEntityLargeVialProcessor extends TJRecipeMapMultiblockContr
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {IMPORT_ITEMS, EXPORT_FLUIDS, EXPORT_ITEMS, INPUT_ENERGY, MAINTENANCE_HATCH};
 
     public MetaTileEntityLargeVialProcessor(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.LARGE_VIAL_PROCESSOR_RECIPES);
+        super(metaTileEntityId, TJRecipeMaps.TJ_LARGE_VIAL_PROCESSOR_RECIPES);
     }
 
     public MetaTileEntity createMetaTileEntity(MetaTileEntityHolder holder) {

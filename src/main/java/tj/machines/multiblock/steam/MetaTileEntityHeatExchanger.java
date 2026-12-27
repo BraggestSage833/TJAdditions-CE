@@ -29,7 +29,7 @@ public class MetaTileEntityHeatExchanger extends TJRecipeMapMultiblockController
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {IMPORT_FLUIDS, EXPORT_FLUIDS};
 
     public MetaTileEntityHeatExchanger(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.HEAT_EXCHANGER_RECIPES, false, true);
+        super(metaTileEntityId, TJRecipeMaps.TJ_HEAT_EXCHANGER_RECIPES, false, true);
         this.recipeLogic.setAllowOverclocking(false);
     }
 

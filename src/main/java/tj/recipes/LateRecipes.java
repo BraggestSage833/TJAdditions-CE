@@ -16,6 +16,7 @@ import static gregtech.api.recipes.RecipeMaps.ASSEMBLER_RECIPES;
 public class LateRecipes {
 
     public static void init() {
+        /*
         MetaTileEntity cokeOven = Optional.ofNullable(GregTechAPI.META_TILE_ENTITY_REGISTRY.getObject(new ResourceLocation("multiblocktweaker", "coke_oven_2"))).orElseThrow(() -> new NullPointerException("MTE coke oven not found"));
         ASSEMBLER_RECIPES.recipeBuilder()
                 .inputs(cokeOven.getStackForm(64))
@@ -34,6 +35,7 @@ public class LateRecipes {
         TJRecipeMaps.DRAGON_REPLICATOR_RECIPES = ((RecipeMapMultiblockController) GregTechAPI.META_TILE_ENTITY_REGISTRY.getObject(new ResourceLocation("multiblocktweaker", "dragon_egg_replicator"))).recipeMap.setSound(GTSoundEvents.REPLICATOR);
         TJRecipeMaps.LARGE_POWERED_SPAWNER_RECIPES = ((RecipeMapMultiblockController) GregTechAPI.META_TILE_ENTITY_REGISTRY.getObject(new ResourceLocation("multiblocktweaker", "large_powered_spawner"))).recipeMap.setSound(GTSoundEvents.ARC);
         TJRecipeMaps.LARGE_VIAL_PROCESSOR_RECIPES = ((RecipeMapMultiblockController) GregTechAPI.META_TILE_ENTITY_REGISTRY.getObject(new ResourceLocation("multiblocktweaker", "large_vial_processor"))).recipeMap.setSound(GTSoundEvents.CENTRIFUGE);
+         */
         TJRecipeMaps.registerLargeMachineRecipes(GARecipeMaps.STELLAR_FORGE_RECIPES, TJRecipeMaps.INTERSTELLAR_FORGE_RECIPES);
     }
 }

@@ -641,6 +641,7 @@ public final class RecipeInit {
             ModHandler.addShapelessRecipe("fusion_glass" + fusionCasing[i].getTranslationKey(), TJMetaBlocks.FUSION_GLASS.getItemVariant(fusionGlass[i]), fusionCasing[i], new ItemStack(Blocks.GLASS));
             ModHandler.addShapelessRecipe("fusion_casing" + fusionCasing[i].getTranslationKey(), fusionCasing[i], TJMetaBlocks.FUSION_GLASS.getItemVariant(fusionGlass[i]));
         }
+        /*
         // temporary multiblocks
         ModHandler.addShapelessRecipe("tj_distillation_tower", TJMetaTileEntities.DISTILLATION_TOWER.getStackForm(), GATileEntities.DISTILLATION_TOWER.getStackForm());
         ModHandler.addShapelessRecipe("tj_distillation_tower.back", GATileEntities.DISTILLATION_TOWER.getStackForm(), TJMetaTileEntities.DISTILLATION_TOWER.getStackForm());
@@ -682,6 +683,7 @@ public final class RecipeInit {
         ModHandler.addShapelessRecipe("tj_steam_oven.back", GATileEntities.STEAM_OVEN.getStackForm(), STEAM_OVEN.getStackForm());
         ModHandler.addShapelessRecipe("tj_multi-smelter", MULTI_SMELTER.getStackForm(), GATileEntities.MULTI_FURNACE.getStackForm());
         ModHandler.addShapelessRecipe("tj_multi-smelter.back", GATileEntities.MULTI_FURNACE.getStackForm(), MULTI_SMELTER.getStackForm());
+         */
     }
 
     public static ItemStack getEnergyHatch(int tier, boolean isOutput) {

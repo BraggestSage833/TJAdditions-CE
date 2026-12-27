@@ -28,7 +28,7 @@ public class MetaTileEntityCokeOven extends TJRecipeMapMultiblockController {
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {EXPORT_FLUIDS, EXPORT_ITEMS, IMPORT_ITEMS};
 
     public MetaTileEntityCokeOven(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.COKE_OVEN_RECIPES, false, true);
+        super(metaTileEntityId, TJRecipeMaps.TJ_COKE_OVEN_RECIPES, false, true);
         this.recipeLogic.setAllowOverclocking(false);
     }
 

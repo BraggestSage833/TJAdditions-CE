@@ -26,7 +26,7 @@ public class MetaTileEntityChaosReplicator extends TJRecipeMapMultiblockControll
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = new MultiblockAbility[]{MultiblockAbility.IMPORT_FLUIDS, MultiblockAbility.EXPORT_ITEMS, MultiblockAbility.IMPORT_ITEMS, MultiblockAbility.INPUT_ENERGY, GregicAdditionsCapabilities.MAINTENANCE_HATCH};
 
     public MetaTileEntityChaosReplicator(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.CHAOS_REPLICATOR_RECIPES);
+        super(metaTileEntityId, TJRecipeMaps.TJ_CHAOS_REPLICATOR_RECIPES);
     }
 
     @Override

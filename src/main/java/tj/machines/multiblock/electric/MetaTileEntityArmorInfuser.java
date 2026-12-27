@@ -21,13 +21,15 @@ import tj.machines.controllers.TJRecipeMapMultiblockController;
 import tj.capability.OverclockManager;
 import tj.textures.TJTextures;
 
+import static tj.TJRecipeMaps.TJ_ARMOR_INFUSER_RECIPES;
+
 
 public class MetaTileEntityArmorInfuser extends TJRecipeMapMultiblockController {
 
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {MultiblockAbility.IMPORT_ITEMS, MultiblockAbility.IMPORT_FLUIDS, MultiblockAbility.EXPORT_ITEMS, MultiblockAbility.EXPORT_FLUIDS, MultiblockAbility.INPUT_ENERGY, GregicAdditionsCapabilities.MAINTENANCE_HATCH};
 
     public MetaTileEntityArmorInfuser(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, RecipeMap.getByName("armor_infuser"));
+        super(metaTileEntityId, TJ_ARMOR_INFUSER_RECIPES);
     }
 
     public MetaTileEntity createMetaTileEntity(MetaTileEntityHolder holder) {

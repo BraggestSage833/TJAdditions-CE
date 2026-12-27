@@ -30,7 +30,7 @@ public class MetaTileEntityPrimitiveAlloy extends TJRecipeMapMultiblockControlle
     private static final MultiblockAbility<?>[] ALLOWED_ABILITIES = {IMPORT_FLUIDS, EXPORT_ITEMS, IMPORT_ITEMS};
 
     public MetaTileEntityPrimitiveAlloy(ResourceLocation metaTileEntityId) {
-        super(metaTileEntityId, TJRecipeMaps.PRIMITIVE_ALLOY_RECIPES, false, true);
+        super(metaTileEntityId, TJRecipeMaps.TJ_PRIMITIVE_ALLOY_RECIPES, false, true);
         this.recipeLogic.setAllowOverclocking(false);
     }
 

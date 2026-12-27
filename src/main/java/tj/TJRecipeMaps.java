@@ -46,7 +46,7 @@ public final class TJRecipeMaps {
 
     public static final LargeRecipeMap INTERSTELLAR_FORGE_RECIPES = (LargeRecipeMap) new LargeRecipeMap("interstellar_forge", 0, 6, 0, 6, 0, 6, 0, 6, (new LargeRecipeBuilder(GARecipeMaps.STELLAR_FORGE_RECIPES)))
             .setProgressBar(GuiTextures.PROGRESS_BAR_BATH, ProgressWidget.MoveType.HORIZONTAL).setSound(GTSoundEvents.ARC);
-
+/*
     public static RecipeMap<?> COKE_OVEN_RECIPES;
     public static RecipeMap<?> PRIMITIVE_ALLOY_RECIPES;
     public static RecipeMap<?> HEAT_EXCHANGER_RECIPES;
@@ -55,7 +55,7 @@ public final class TJRecipeMaps {
     public static RecipeMap<?> DRAGON_REPLICATOR_RECIPES;
     public static RecipeMap<?> LARGE_POWERED_SPAWNER_RECIPES;
     public static RecipeMap<?> LARGE_VIAL_PROCESSOR_RECIPES;
-
+ */
     public static void registerLargeMachineRecipes(RecipeMap<?> mapToCopy, RecipeMap<LargeRecipeBuilder> mapToForm) {
 
         for (Recipe recipe : mapToCopy.getRecipeList()) {
