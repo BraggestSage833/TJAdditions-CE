@@ -641,49 +641,6 @@ public final class RecipeInit {
             ModHandler.addShapelessRecipe("fusion_glass" + fusionCasing[i].getTranslationKey(), TJMetaBlocks.FUSION_GLASS.getItemVariant(fusionGlass[i]), fusionCasing[i], new ItemStack(Blocks.GLASS));
             ModHandler.addShapelessRecipe("fusion_casing" + fusionCasing[i].getTranslationKey(), fusionCasing[i], TJMetaBlocks.FUSION_GLASS.getItemVariant(fusionGlass[i]));
         }
-        /*
-        // temporary multiblocks
-        ModHandler.addShapelessRecipe("tj_distillation_tower", TJMetaTileEntities.DISTILLATION_TOWER.getStackForm(), GATileEntities.DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_distillation_tower.back", GATileEntities.DISTILLATION_TOWER.getStackForm(), TJMetaTileEntities.DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_advanced_distillation_tower", ADVANCED_DISTILLATION_TOWER.getStackForm(), GATileEntities.ADVANCED_DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_advanced_distillation_tower.back", GATileEntities.ADVANCED_DISTILLATION_TOWER.getStackForm(), ADVANCED_DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_distillation_tower", MEGA_DISTILLATION_TOWER.getStackForm(), GATileEntities.MEGA_DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_distillation_tower.back", GATileEntities.MEGA_DISTILLATION_TOWER.getStackForm(), MEGA_DISTILLATION_TOWER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_blast_furnace", MEGA_BLAST_FURNACE.getStackForm(), GATileEntities.MEGA_BLAST_FURNACE.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_blast_furnace.back", GATileEntities.MEGA_BLAST_FURNACE.getStackForm(), MEGA_BLAST_FURNACE.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_vacuum_freezer", MEGA_VACUUM_FREEZER.getStackForm(), GATileEntities.MEGA_VACUUM_FREEZER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_mega_vacuum_freezer.back", GATileEntities.MEGA_VACUUM_FREEZER.getStackForm(), MEGA_VACUUM_FREEZER.getStackForm());
-        final ItemStack cokeOven = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1000);
-        ModHandler.addShapelessRecipe("tj_coke_oven", TJMetaTileEntities.COKE_OVEN.getStackForm(), cokeOven);
-        ModHandler.addShapelessRecipe("tj_coke_oven.back", cokeOven, TJMetaTileEntities.COKE_OVEN.getStackForm());
-        final ItemStack primitiveAlloy = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1002);
-        ModHandler.addShapelessRecipe("tj_primitive_alloy", PRIMITIVE_ALLOY.getStackForm(), primitiveAlloy);
-        ModHandler.addShapelessRecipe("tj_primitive_alloy.back", primitiveAlloy, PRIMITIVE_ALLOY.getStackForm());
-        final ItemStack heatExchanger = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1003);
-        ModHandler.addShapelessRecipe("tj_heat_exchanger", HEAT_EXCHANGER.getStackForm(), heatExchanger);
-        ModHandler.addShapelessRecipe("tj_heat_exchanger.back", heatExchanger, HEAT_EXCHANGER.getStackForm());
-        final ItemStack armorInfuser = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1004);
-        ModHandler.addShapelessRecipe("tj_armor_infuser", ARMOR_INFUSER.getStackForm(), armorInfuser);
-        ModHandler.addShapelessRecipe("tj_armor_infuser.back", armorInfuser, ARMOR_INFUSER.getStackForm());
-        final ItemStack chaosReplicator = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1005);
-        ModHandler.addShapelessRecipe("tj_chaos_replicator", CHAOS_REPLICATOR.getStackForm(), chaosReplicator);
-        ModHandler.addShapelessRecipe("tj_chaos_replicator.back", chaosReplicator, CHAOS_REPLICATOR.getStackForm());
-        final ItemStack dragonReplicator = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 1006);
-        ModHandler.addShapelessRecipe("tj_dragon_egg_replicator", DRAGON_REPLICATOR.getStackForm(), dragonReplicator);
-        ModHandler.addShapelessRecipe("tj_dragon_egg_replicator.back", dragonReplicator, DRAGON_REPLICATOR.getStackForm());
-        final ItemStack largePoweredSpawner = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 4201);
-        ModHandler.addShapelessRecipe("tj_large_powered_spawner", LARGE_POWERED_SPAWNER.getStackForm(), largePoweredSpawner);
-        ModHandler.addShapelessRecipe("tj_large_powered_spawner.back", largePoweredSpawner, LARGE_POWERED_SPAWNER.getStackForm());
-        final ItemStack largeVialProcessor = TJItemUtils.getItemStackFromName("gregtech:machine", 1, 4202);
-        ModHandler.addShapelessRecipe("tj_large_vial_processor", LARGE_VIAL_PROCESSOR.getStackForm(), largeVialProcessor);
-        ModHandler.addShapelessRecipe("tj_large_vial_processor.back", largeVialProcessor, LARGE_VIAL_PROCESSOR.getStackForm());
-        ModHandler.addShapelessRecipe("tj_steam_grinder", STEAM_GRINDER.getStackForm(), GATileEntities.STEAM_GRINDER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_steam_grinder.back", GATileEntities.STEAM_GRINDER.getStackForm(), STEAM_GRINDER.getStackForm());
-        ModHandler.addShapelessRecipe("tj_steam_oven", STEAM_OVEN.getStackForm(), GATileEntities.STEAM_OVEN.getStackForm());
-        ModHandler.addShapelessRecipe("tj_steam_oven.back", GATileEntities.STEAM_OVEN.getStackForm(), STEAM_OVEN.getStackForm());
-        ModHandler.addShapelessRecipe("tj_multi-smelter", MULTI_SMELTER.getStackForm(), GATileEntities.MULTI_FURNACE.getStackForm());
-        ModHandler.addShapelessRecipe("tj_multi-smelter.back", GATileEntities.MULTI_FURNACE.getStackForm(), MULTI_SMELTER.getStackForm());
-         */
     }
 
     public static ItemStack getEnergyHatch(int tier, boolean isOutput) {
