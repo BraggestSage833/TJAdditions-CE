@@ -329,7 +329,7 @@ public class ParallelRecipeLogic<R extends IRecipeHandler> extends AbstractParal
             recipeCompound.setTag("recipeFluidInputs", recipeFluidInputList);
             recipeCompound.setTag("recipeFluidOutputs", recipeFluidOutputList);
             recipeCompound.setInteger("duration", recipe.getDuration());
-            recipeCompound.setInteger("EUt", recipe.getEUt());
+            recipeCompound.setLong("EUt", recipe.getEUt());
             recipeCompound.setBoolean("hidden", recipe.isHidden());
             recipeCompound.setInteger("index", i);
             occupiedRecipeList.appendTag(recipeCompound);

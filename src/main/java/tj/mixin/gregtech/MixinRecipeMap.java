@@ -282,7 +282,7 @@ public abstract class MixinRecipeMap implements IRecipeMap {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }
@@ -307,7 +307,7 @@ public abstract class MixinRecipeMap implements IRecipeMap {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }

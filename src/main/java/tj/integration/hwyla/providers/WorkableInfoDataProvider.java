@@ -57,7 +57,7 @@ public class WorkableInfoDataProvider extends CapabilityInfoDataProvider<IWorkab
                     ",##0.00"));
         if (workable instanceof AbstractRecipeLogic) {
             final NBTTagCompound recipeCompound = accessor.getNBTData().getCompoundTag("tj.recipeinfo");
-            final int recipeEUt = compound.getInteger("eut");
+            final long recipeEUt = compound.getLong("eut");
             final int tier = TJUtility.getTierFromVoltage(recipeEUt);
             if (active && recipeEUt > 0)
                 tooltip.add(I18n.format("tj.multiblock.eu", TJValues.thousandFormat.format(recipeEUt),
@@ -90,7 +90,7 @@ public class WorkableInfoDataProvider extends CapabilityInfoDataProvider<IWorkab
                     fluidOutputs.appendTag(fluid.writeToNBT(new NBTTagCompound()));
             recipeCompound.setTag("itemOutputs", itemOutputs);
             recipeCompound.setTag("fluidOutputs", fluidOutputs);
-            compound.setInteger("eut", ((AbstractRecipeLogic) workable).getRecipeEUt());
+            compound.setLong("eut", ((AbstractRecipeLogic) workable).getRecipeEUt());
             tag.setTag("tj.recipeinfo", recipeCompound);
         }
         compound.setBoolean("active", workable.isActive());

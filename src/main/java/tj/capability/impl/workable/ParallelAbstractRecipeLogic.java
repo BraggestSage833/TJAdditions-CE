@@ -673,7 +673,7 @@ public abstract class ParallelAbstractRecipeLogic extends MTETrait implements IM
                 workableInstanceCompound.setTag("ItemOutputs", itemOutputsList);
                 workableInstanceCompound.setTag("FluidInputs", fluidInputsList);
                 workableInstanceCompound.setTag("FluidOutputs", fluidOutputsList);
-                workableInstanceCompound.setInteger("Energy", recipe.getEUt());
+                workableInstanceCompound.setLong("Energy", recipe.getEUt());
                 workableInstanceCompound.setInteger("Duration", recipe.getDuration());
                 workableInstanceCompound.setInteger("Parallel", this.parallel[i]);
                 workableInstanceCompound.setInteger("Index", i);
