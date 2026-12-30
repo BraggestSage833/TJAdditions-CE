@@ -83,19 +83,38 @@ public class MetaTileEntityTJMegaBlastFurnace extends TJRecipeMapMultiblockContr
 
     @Override
     public void preOverclock(OverclockManager<?> overclockManager, Recipe recipe) {
-        long recipeEUt = overclockManager.getEUt() * 4;
-        int duration = overclockManager.getDuration();
-        int heat = this.blastFurnaceTemperature - recipe.getRecipePropertyStorage().getRecipePropertyValue(BlastTemperatureProperty.getInstance(), 0);
-        // Apply EUt discount for every 900K above the base recipe temperature
-        recipeEUt /= (long) Math.max(1.00, (1.00 + 0.05 * (heat / 900D)));
-        while (duration > 1 && recipeEUt <= this.maxVoltage) {
-            if (heat < 1800) break;
+        long recipeEUt = overclockManager.getEUt();
+        int duration = Math.max(1, overclockManager.getDuration());
+
+        int requiredTemperature = recipe.getRecipePropertyStorage().getRecipePropertyValue(BlastTemperatureProperty.getInstance(), 0);
+        int heat = Math.max(0, this.blastFurnaceTemperature - requiredTemperature);
+        // Apply the temperature-based EUt discount without truncating the divisor.
+        double discountDivisor = 1.0 + 0.05 * (heat / 900.0);
+        recipeEUt = (long) (recipeEUt / discountDivisor);
+        // Apply heat-based overclocking without overflowing EUt or reaching zero duration.
+        while (heat >= 1800 && duration > 1) {
+            if (recipeEUt > 0 && recipeEUt > this.maxVoltage / 4L) {
+                break;
+            }
+            if (recipeEUt > Long.MAX_VALUE / 4L ||
+                    recipeEUt < Long.MIN_VALUE / 4L) {
+                break;
+            }
             heat -= 1800;
-            duration /= 4;
-            recipeEUt *= 4;
+            duration = Math.max(1, duration / 4);
+            recipeEUt *= 4L;
         }
-        overclockManager.setParallel((int) Math.min(Integer.MAX_VALUE, 1L << overclockManager.getParallel() * 2));
-        overclockManager.setEUtAndDuration(recipeEUt / 4, duration);
+        int parallel = overclockManager.getParallel();
+        int calculatedParallel;
+        if (parallel <= 0) {
+            calculatedParallel = 1;
+        } else if (parallel >= 16) {
+            calculatedParallel = Integer.MAX_VALUE;
+        } else {
+            calculatedParallel = 1 << (parallel * 2);
+        }
+        overclockManager.setParallel(calculatedParallel);
+        overclockManager.setEUtAndDuration(recipeEUt, duration);
     }
 
     @Override

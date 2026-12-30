@@ -161,7 +161,7 @@ public class ParallelGAMultiblockRecipeLogic extends ParallelMultiblockRecipeLog
 
     protected Recipe createRecipe(long maxVoltage, IItemHandlerModifiable inputs, IMultipleTankHandler fluidInputs, Recipe matchingRecipe, int j) {
         int maxItemsLimit = this.stack.getAsInt() * this.controller.getBatchMode().getAmount();
-        int EUt = matchingRecipe.getEUt();
+        long EUt = matchingRecipe.getEUt();
         int currentTier = this.getOverclockingTier(maxVoltage);
         int tierNeeded;
         int minMultiplier = Integer.MAX_VALUE;
